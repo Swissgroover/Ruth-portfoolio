@@ -1,0 +1,12 @@
+<section class="relative">
+    {{ responsive:image alt="{image:alt}" width="1000" ratio="2/1" class="w-full {settings:corner_style}" }}
+
+    <div class="absolute inset-0 flex items-center justify-end p-6 lg:p-12">
+        <div class="max-w-2xl bg-white bg-opacity-75 p-6 rounded-lg lg:max-w-none lg:w-1/2">
+            <div>
+                {{ article }}
+            </div>
+            {{ text }}
+        </div>
+    </div>
+</section>

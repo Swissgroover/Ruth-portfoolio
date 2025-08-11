@@ -1,0 +1,11 @@
+title: Indexing
+data:
+  noindex: false
+  nofollow: false
+  excluded_collections:
+    - galleries
+    - pages
+    - private_galleries
+    - testimonials
+  excluded_taxonomies:
+    - categories

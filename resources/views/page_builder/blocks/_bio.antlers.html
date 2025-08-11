@@ -1,0 +1,9 @@
+<section class="fluid-container">
+    <div class="flex flex-col md:flex-row justify-center gap-y-8 lg:gap-y-12 2xl:gap-y-16">
+        {{ responsive:portrait alt="{portrait:alt}" ratio="4/5" class="w-48 pb-8 md:pb-0 {settings:corner_style}" }}
+        <div class="flex flex-col items-center">
+            <p class="sm:w-[80%] max-w-4xl mx-auto font-serif text-xl leading-normal text-center lg:text-2xl lg:leading-normal 2xl:text-3xl 2xl:leading-normal">{{ text }}</p>
+            {{ responsive:signature alt="{signature:alt}" width="500" class="w-48 2xl:w-56 {settings:corner_style}" }}
+        </div>
+    </div>
+</section>

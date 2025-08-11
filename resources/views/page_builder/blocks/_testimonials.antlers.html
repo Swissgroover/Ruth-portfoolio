@@ -1,0 +1,8 @@
+{{ _entries = (block:testimonials | count)
+    ? (block:testimonials | limit(block:limit))
+    : {%collection:testimonials :limit="block:limit"}
+}}
+
+<section class="fluid-container">
+    <a-components.testimonials-grid :entries="_entries" />
+</section>

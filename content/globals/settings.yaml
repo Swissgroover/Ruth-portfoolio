@@ -1,0 +1,14 @@
+title: Settings
+data:
+  business_name: 'Ruth Rauniste'
+  logo: rr-signature.svg
+  corner_style: rounded-none
+  galleries_layout: offset
+  protected_page_images:
+    - portraits/omid-armin-65jdpsttl-0-unsplash.jpg
+  lowres: 1000
+  watermark:
+    mark: null
+    markpos: bottom-right
+    markpad: 5
+    markw: 50

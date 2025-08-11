@@ -1,0 +1,56 @@
+{{# ---
+show_filters: true
+--- #}}
+
+{{ if entries }}
+
+    {{ if show_filters }}
+        <div class="sticky z-10 flex justify-start -ml-2 top-8 sm:top-48">
+            <a-components.category-filter />
+        </div>
+    {{ /if }}
+
+    <div class="grid grid-cols-1 gap-y-8 sm:hidden {{ show_filters ?= 'mt-8' }}">
+        {{ entries }}
+            <a-components.gallery-card
+                :image="preview_image"
+                :$title
+                :$url
+                :$categories
+            />
+        {{ /entries }}
+    </div>
+
+    <div class="hidden sm:grid sm:grid-cols-2 sm:gap-x-6 lg:gap-x-6 2xl:gap-x-8 {{ show_filters ?= 'mt-8' }}">
+        {{ _entries = entries | group_by_even_odd }}
+        {{ _offset = settings:galleries_layout == 'offset' }}
+
+        {{ _entries }}
+            <div class="flex flex-col sm:gap-y-6 lg:gap-y-6 2xl:gap-y-8">
+                {{ even }}
+                    <a-components.gallery-card
+                        :image="preview_image"
+                        :$title
+                        :$url
+                        :$categories
+                        :align-end="_offset ? (index | mod(2)) : true"
+                    />
+                {{ /even }}
+            </div>
+
+            <div class="flex flex-col sm:gap-y-6 lg:gap-y-6 2xl:gap-y-8 {{ _offset ?= '' }}">
+                {{ odd }}
+                    <a-components.gallery-card
+                        :image="preview_image"
+                        :$title
+                        :$url
+                        :$categories
+                        :align-end="_offset ? (index | mod(2)) : false"
+                    />
+                {{ /odd }}
+            </div>
+        {{ /_entries }}
+    </div>
+    
+
+{{ /if }}
