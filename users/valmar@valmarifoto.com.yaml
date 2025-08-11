@@ -1,6 +1,0 @@
-name: 'Valmar Voolaid'
-super: true
-id: 8bac7fbf-fa67-48fb-be6f-5473d6515ab0
-password_hash: $2y$12$NfL73q4rslAxbx0.NYY.luHwJm/J9ch.sHWIMWJzJ.a0zcfxkB4J6
-preferences:
-  theme: dark

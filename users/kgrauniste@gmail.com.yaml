@@ -1,0 +1,6 @@
+name: 'Ruth Rauniste'
+super: true
+id: 8bac7fbf-fa67-48fb-be6f-5473d6515ab0
+password_hash: $2y$12$n6C0GtDZ9iz5xjCkmN8nHuJD8buzSGAtifUIXlHiq1CMvhA1zkq.W
+preferences:
+  theme: dark

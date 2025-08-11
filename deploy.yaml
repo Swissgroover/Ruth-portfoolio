@@ -1,0 +1,45 @@
+import: 
+  - recipe/statamic.php
+
+config:
+  application: "Rauniste portfoolio"
+  repository: 'git@github.com:Swissgroover/Ruth-portfoolio.git'
+  keep_releases: 2
+  shared_dirs:
+    - .git
+    - public/assets
+  shared_files:
+    - .env
+
+hosts:
+  live:
+    hostname: "portfoolio.ta19rauniste.itmajakas.ee"
+    http_user: virt83125
+    remote_user: virt83125
+    deploy_path: "~/portfoolio/"
+    branch: main
+
+tasks:
+  npm:production:
+    - run: "cd {{release_path}} && npm ci"
+    - run: "cd {{release_path}} && npx vite build"
+    - run: "cd {{release_path}} && rm -rf node_modules"
+  opcache:clear:
+    - run: killall php82-cgi || true
+  git:update:
+    - run: "cd {{release_path}} && php please git:commit"
+
+  deploy:
+    - "deploy:prepare"
+    - "deploy:vendors"
+    # - "git:update"
+    - "npm:production"
+    - "artisan:storage:link"
+    - "artisan:optimize:clear"
+    - "statamic:stache:warm"
+    - "artisan:optimize"
+    - "deploy:publish"
+    - "opcache:clear"
+
+after:
+  deploy:failed: deploy:unlock
